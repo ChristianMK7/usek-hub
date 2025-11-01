@@ -1,0 +1,612 @@
+﻿/* ===== Base tokens (brand) ===== */
+:root {
+    --usek-blue: #0a2d57;
+    --accent: #ffd65c;
+    --muted: #f5f7fb;
+    --shadow: 0 8px 24px rgba(0,0,0,.08);
+    --radius: 18px;
+    --nav-h: 74px;
+}
+
+/* ===== Reset / layout ===== */
+* {
+    box-sizing: border-box;
+}
+
+html, body, #root {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    background: #fff;
+}
+
+.container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 16px calc(var(--nav-h) + 24px + env(safe-area-inset-bottom, 0px));
+}
+
+.h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin: 8px 0;
+}
+
+.sub {
+    color: #4a5568;
+    font-size: 14px;
+}
+
+.row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.grid {
+    display: grid;
+    gap: 12px;
+}
+
+    .grid.two {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .grid.three {
+        grid-template-columns: repeat(3,1fr);
+    }
+
+/* ===== Cards + UI ===== */
+.card {
+    background: #fff;
+    border: 1px solid #eef1f6;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 14px;
+}
+
+.section-title {
+    font-weight: 800;
+    margin: 18px 0 10px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--muted);
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 1px solid #e8ecf5;
+    background: #fff;
+    font-weight: 700;
+}
+
+    .btn.primary {
+        background: var(--usek-blue);
+        border-color: var(--usek-blue);
+        color: #fff;
+    }
+
+/* clickable cards */
+.card.clickable {
+    cursor: pointer;
+    transition: transform .08s ease, box-shadow .15s ease;
+}
+
+    .card.clickable:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 14px rgba(0,0,0,.08);
+    }
+
+/* ===== Bottom nav (readable in light & dark) ===== */
+.bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #0b2a4f;
+    color: #e6efff;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    height: var(--nav-h);
+    padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+}
+
+    .bottom-nav .wrap {
+        max-width: 720px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        padding: 10px;
+        height: 100%;
+        align-items: center;
+    }
+
+    .bottom-nav button {
+        background: none;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 4px;
+        border-radius: 10px;
+        color: #dbe6ff;
+        transition: background .15s ease, color .15s ease;
+    }
+
+        .bottom-nav button .label {
+            font-size: 12px;
+            line-height: 1;
+        }
+
+        .bottom-nav button.active {
+            color: #fff;
+            background: rgba(255,255,255,.12);
+        }
+
+/* ===== Lists ===== */
+.list {
+    display: grid;
+    gap: 12px;
+}
+
+.list-item {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+    .list-item .meta {
+        font-size: 12px;
+        color: #6b7280;
+    }
+
+/* ===== Monthly calendar ===== */
+.cal {
+    display: grid;
+    gap: 12px;
+}
+
+.cal-head {
+    display: grid;
+    grid-template-columns: repeat(7,1fr);
+    text-align: center;
+    font-weight: 800;
+    color: #1f2937;
+}
+
+.cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7,1fr);
+    gap: 8px;
+}
+
+.cal-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border: 1px solid #eef1f6;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: var(--shadow);
+    padding: 8px;
+    height: 90px;
+}
+
+.cal-day {
+    font-weight: 800;
+    font-size: 12px;
+    color: #111827;
+}
+
+.cal-muted {
+    opacity: .35;
+}
+
+/* ===== Weekly Class Schedule ===== */
+.schedule {
+    display: grid;
+    gap: 12px;
+}
+
+.schedule-head {
+    display: grid;
+    grid-template-columns: 80px repeat(7, 1fr);
+    font-weight: 800;
+    color: #1f2937;
+    text-align: center;
+}
+
+.schedule-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 80px repeat(7, 1fr);
+    grid-template-rows: repeat(24, 36px); /* 7:00→19:00 in 30-min rows */
+    border: 1px solid #eef1f6;
+    border-radius: 14px;
+    overflow: hidden;
+}
+/* time lane */
+.schedule-time {
+    background: #fafbff;
+    border-right: 1px solid #eef1f6;
+    font-size: 12px;
+    color: #6b7280;
+    padding: 6px 8px;
+}
+/* grid lines only on lanes & day columns */
+.schedule-time, .schedule-day-col {
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.schedule-day-col {
+    border-right: 1px solid #f3f4f6;
+    pointer-events: none;
+}
+
+/* class blocks above lines */
+.class-block {
+    position: relative;
+    z-index: 1;
+    border-radius: 10px;
+    color: #0b1220;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 6px 8px;
+    box-shadow: 0 6px 16px rgba(0,0,0,.08);
+    overflow: hidden;
+}
+
+    .class-block .meta {
+        font-weight: 500;
+        font-size: 11px;
+        color: #0b1220b0;
+    }
+
+/* pills */
+.pill {
+    font-size: 11px;
+    border-radius: 10px;
+    padding: 3px 6px;
+    background: #eef2ff;
+    color: #1d4ed8;
+    align-self: flex-start;
+}
+
+    .pill.red {
+        background: #fee2e2;
+        color: #b91c1c;
+    }
+
+    .pill.gold {
+        background: #fff7d6;
+        color: #7c5800;
+    }
+
+/* ===== Events / images ===== */
+.thumb {
+    width: 180px;
+    height: 180px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.event-card {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.event-title {
+    font-weight: 900;
+}
+
+/* ===== Map ===== */
+.map {
+    height: 150px;
+    border-radius: 14px;
+    background: linear-gradient(180deg,#f4f7fb,#e9eef8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #173b70;
+    font-weight: 700;
+}
+
+.map-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+    .map-toolbar .seg {
+        display: flex;
+        border: 1px solid #e5e9f2;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+        .map-toolbar .seg button {
+            padding: 6px 12px;
+            background: #fff;
+            border: 0;
+        }
+
+            .map-toolbar .seg button.on {
+                background: #0b2a4f;
+                color: #fff;
+            }
+
+.map-wrap {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.map-img {
+    width: 100%;
+    display: block;
+}
+
+.map-pin {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+    .map-pin .dot {
+        width: 14px;
+        height: 14px;
+        border-radius: 999px;
+        background: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37,99,235,.25);
+        display: block;
+        margin: 0 auto;
+    }
+
+    .map-pin .caption {
+        position: relative;
+        top: 6px;
+        white-space: nowrap;
+        background: #0b2a4f;
+        color: #fff;
+        padding: 2px 6px;
+        border-radius: 6px;
+        font-size: 12px;
+    }
+
+/* ===== Discounts ===== */
+.discount-card {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.discount-img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 12px;
+    flex-shrink: 0;
+    background: #f3f4f6;
+}
+
+.discount-name {
+    font-weight: 800;
+}
+
+/* ===== Staff directory (consolidated) ===== */
+.staff-list {
+    display: grid;
+    gap: 12px;
+}
+
+.person-card {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 10px;
+    border: 1px solid #eef1f6;
+    border-radius: 12px;
+    background: #fff;
+}
+
+    .person-card .avatar {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+    }
+
+.person-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.person-name {
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.person-card .email {
+    color: #2563eb;
+    text-decoration: none;
+    word-break: break-all;
+}
+
+    .person-card .email:hover {
+        text-decoration: underline;
+    }
+
+/* A spare full-width primary (if you used .primaryy somewhere) */
+.btn.primaryy {
+    background: #0B2A4F;
+    color: #fff;
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 12px;
+    border: none;
+    width: 100%;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 10px;
+    transition: .2s;
+}
+
+    .btn.primaryy:hover {
+        transform: translateY(-1px);
+        opacity: .95;
+    }
+
+/* ===== Theming (light/dark) ===== */
+:root {
+    --bg: #f7f9fc;
+    --surface: #ffffff;
+    --text: #0e1a2b;
+    --muted: #6b7280;
+    --border: #e6eef7;
+    --shadow-ambient: rgba(10, 22, 39, 0.06);
+    --brand: #0b3a6f; /* deep USEK blue */
+    --brand-contrast: #ffffff;
+    --btn-bg: #0b3a6f;
+    --btn-text: #ffffff;
+    --chip-bg: #eef4fb;
+    --chip-text: #0b3a6f;
+}
+
+[data-theme="dark"] {
+    --bg: #0c1117;
+    --surface: #121a23;
+    --text: #e5e7eb;
+    --muted: #9aa4b2;
+    --border: #1f2a36;
+    --shadow-ambient: rgba(0,0,0,0.35);
+    --brand: #6ea8ff;
+    --brand-contrast: #0b1220;
+    --btn-bg: #6ea8ff;
+    --btn-text: #0b1220;
+    --chip-bg: #172131;
+    --chip-text: #cbd5e1;
+}
+
+/* apply theme tokens */
+html, body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.container .sub {
+    color: var(--muted);
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: 0 6px 18px var(--shadow-ambient);
+}
+
+/* keep secondary buttons neutral; only .btn.primary uses theme colors */
+.btn {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+    .btn.primary {
+        background: var(--btn-bg);
+        color: var(--btn-text);
+        border-color: var(--btn-bg);
+    }
+
+/* chips/pills */
+.badge, .chip, .event-badge {
+    background: var(--chip-bg);
+    color: var(--chip-text);
+    border: 1px solid var(--border);
+}
+
+/* header keeps theme; bottom-nav handled above */
+.header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+/* inputs + checkboxes */
+input[type="checkbox"] {
+    accent-color: var(--brand);
+}
+
+/* Dark-mode bottom nav tweaks (override) */
+[data-theme="dark"] .bottom-nav {
+    background: #0a1626;
+    color: #c8d7f2;
+}
+
+    [data-theme="dark"] .bottom-nav button {
+        color: #b8c8e6;
+    }
+
+        [data-theme="dark"] .bottom-nav button.active {
+            color: #ffffff;
+        }
+/* Tabs (pill buttons) */
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 8px 0 16px;
+}
+
+.tab-btn {
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+    padding: 8px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 700;
+    line-height: 1;
+    box-shadow: 0 2px 8px var(--shadow);
+    transition: background .15s ease, color .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+
+    .tab-btn:hover {
+        box-shadow: 0 4px 12px var(--shadow);
+    }
+
+    .tab-btn.active {
+        background: var(--brand);
+        color: var(--brand-contrast);
+        border-color: var(--brand);
+    }
+
+    .tab-btn:focus-visible {
+        outline: 2px solid color-mix(in srgb, var(--brand) 45%, transparent);
+        outline-offset: 2px;
+    }
