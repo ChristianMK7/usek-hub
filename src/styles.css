@@ -1,5 +1,4 @@
-﻿/* ===== Base tokens (brand) ===== */
-:root {
+﻿:root {
     --usek-blue: #0a2d57;
     --accent: #ffd65c;
     --muted: #f5f7fb;
@@ -17,6 +16,12 @@ html, body, #root {
     height: 100%;
 }
 
+/* stop iOS/Android from auto-zooming text */
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
 body {
     margin: 0;
     font-family: Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
@@ -30,7 +35,7 @@ body {
 }
 
 .h1 {
-    font-size: 32px;
+    font-size: clamp(22px, 4.5vw, 32px); /* responsive, prevents huge titles on mobile */
     font-weight: 800;
     margin: 8px 0;
 }
@@ -58,6 +63,17 @@ body {
     .grid.three {
         grid-template-columns: repeat(3,1fr);
     }
+
+/* stack grids on phones */
+@media (max-width: 520px) {
+    .grid.two {
+        grid-template-columns: 1fr;
+    }
+
+    .grid.three {
+        grid-template-columns: 1fr;
+    }
+}
 
 /* ===== Cards + UI ===== */
 .card {
@@ -124,6 +140,7 @@ body {
     border-top-right-radius: 16px;
     height: var(--nav-h);
     padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+    z-index: 999; /* keep above content */
 }
 
     .bottom-nav .wrap {
@@ -189,6 +206,7 @@ body {
     text-align: center;
     font-weight: 800;
     color: #1f2937;
+    font-size: 14px;
 }
 
 .cal-grid {
@@ -231,6 +249,7 @@ body {
     font-weight: 800;
     color: #1f2937;
     text-align: center;
+    font-size: 16px;
 }
 
 .schedule-grid {
@@ -242,6 +261,7 @@ body {
     border-radius: 14px;
     overflow: hidden;
 }
+
 /* time lane */
 .schedule-time {
     background: #fafbff;
@@ -250,6 +270,7 @@ body {
     color: #6b7280;
     padding: 6px 8px;
 }
+
 /* grid lines only on lanes & day columns */
 .schedule-time, .schedule-day-col {
     border-bottom: 1px solid #f3f4f6;
@@ -278,6 +299,46 @@ body {
         font-size: 11px;
         color: #0b1220b0;
     }
+
+/* ===== Smaller sizes on phones for readability ===== */
+@media (max-width: 420px) {
+    .cal-head {
+        font-size: 12px;
+    }
+
+    .cal-cell {
+        height: 76px;
+    }
+
+    .cal-day {
+        font-size: 11px;
+    }
+
+    .schedule-head {
+        font-size: 14px;
+    }
+
+    .schedule-grid {
+        grid-template-rows: repeat(24, 32px);
+    }
+
+    .schedule-time {
+        font-size: 11px;
+        padding: 4px 6px;
+    }
+
+    .class-block {
+        font-size: 11px;
+    }
+
+        .class-block .meta {
+            font-size: 10px;
+        }
+
+    .bottom-nav button .label {
+        font-size: 11px;
+    }
+}
 
 /* pills */
 .pill {
@@ -311,6 +372,17 @@ body {
     display: flex;
     gap: 12px;
     align-items: center;
+}
+
+@media (max-width: 520px) {
+    .event-card {
+        flex-wrap: wrap;
+    }
+
+    .thumb {
+        width: 120px;
+        height: 120px;
+    }
 }
 
 .event-title {
@@ -414,7 +486,7 @@ body {
     font-weight: 800;
 }
 
-/* ===== Staff directory (consolidated) ===== */
+/* ===== Staff directory ===== */
 .staff-list {
     display: grid;
     gap: 12px;
@@ -490,7 +562,7 @@ body {
     --muted: #6b7280;
     --border: #e6eef7;
     --shadow-ambient: rgba(10, 22, 39, 0.06);
-    --brand: #0b3a6f; /* deep USEK blue */
+    --brand: #0b3a6f;
     --brand-contrast: #ffffff;
     --btn-bg: #0b3a6f;
     --btn-text: #ffffff;
@@ -560,7 +632,7 @@ input[type="checkbox"] {
     accent-color: var(--brand);
 }
 
-/* Dark-mode bottom nav tweaks (override) */
+/* Dark-mode bottom nav tweaks */
 [data-theme="dark"] .bottom-nav {
     background: #0a1626;
     color: #c8d7f2;
@@ -573,7 +645,8 @@ input[type="checkbox"] {
         [data-theme="dark"] .bottom-nav button.active {
             color: #ffffff;
         }
-/* Tabs (pill buttons) */
+
+/* ===== Tabs (pill buttons) ===== */
 .tabs {
     display: flex;
     flex-wrap: wrap;
@@ -593,7 +666,7 @@ input[type="checkbox"] {
     font-weight: 700;
     line-height: 1;
     box-shadow: 0 2px 8px var(--shadow);
-    transition: background .15s ease, color .15s ease, border-color .15s ease, box-shadow .15s ease;
+    transition: background .15s, color .15s, border-color .15s, box-shadow .15s;
 }
 
     .tab-btn:hover {
